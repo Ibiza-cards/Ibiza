@@ -167,7 +167,11 @@ function startNewRound(room, keepMessage) {
 
   room.targetRank = targetRanks[Math.floor(Math.random() * targetRanks.length)];
   room.lastPlay = null;
-  room.currentTurn = 0;
+ 
+const aliveForTurn = getAlivePlayers(room);
+room.currentTurn = aliveForTurn.length > 0
+  ? Math.floor(Math.random() * aliveForTurn.length)
+  : 0;
 
   room.players.forEach((p) => {
     if (p.alive) {
